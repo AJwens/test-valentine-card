@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valentine Card for Keisha</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffb703, #ffd166);
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      overflow: hidden;
+    }
+
+    .envelope {
+      width: 320px;
+      height: 180px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .envelope-body {
+      width: 100%;
+      height: 100%;
+      background: #f77f00;
+      border-radius: 8px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-weight: bold;
+      font-size: 20px;
+      position: relative;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 160px solid transparent;
+      border-right: 160px solid transparent;
+      border-top: 90px solid #ff8f00;
+      transform-origin: top;
+      transition: transform 0.6s ease;
+    }
+
+    .envelope.open .envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    .card {
+      position: absolute;
+      width: 340px;
+      padding: 30px 25px;
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+      text-align: center;
+      display: none;
+      z-index: 2;
+      animation: pop 0.6s ease forwards;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .card h1 {
+      margin: 10px 0;
+      color: #f77f00;
+      font-size: 24px;
+    }
+
+    .card p {
+      color: #555;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .card .from {
+      margin-top: 18px;
+      font-size: 14px;
+      color: #888;
+    }
+
+    .float {
+      position: absolute;
+      bottom: -20px;
+      font-size: 20px;
+      animation: rise 6s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes rise {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="envelope" id="envelope">
+    <div class="envelope-flap"></div>
+    <div class="envelope-body">Click to Open 💌</div>
+  </div>
+
+  <div class="card" id="card">
+    <h1>Happy Valentine’s Day, Keisha 💐</h1>
+    <p>
+      Just wanna say I’m really grateful to have you. Thank you for being someone I can laugh with, rant to, and feel comfortable around.
+      You make ordinary days lighter just by being you.
+      <br><br>
+      Hope today reminds you how appreciated you are — not just today, but always.
+    </p>
+    <div class="from">— from your friend, jaja 🧡</div>
+  </div>
+
+  <script>
+    const envelope = document.getElementById('envelope');
+    const card = document.getElementById('card');
+
+    envelope.addEventListener('click', () => {
+      envelope.classList.add('open');
+      setTimeout(() => {
+        envelope.style.display = 'none';
+        card.style.display = 'block';
+      }, 600);
+    });
+
+    function createFloat(symbol, sizeRange, durationRange) {
+      const el = document.createElement('div');
+      el.classList.add('float');
+      el.textContent = symbol;
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.fontSize = sizeRange[0] + Math.random() * (sizeRange[1] - sizeRange[0]) + 'px';
+      el.style.animationDuration = durationRange[0] + Math.random() * (durationRange[1] - durationRange[0]) + 's';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 8000);
+    }
+
+    setInterval(() => createFloat('🧡', [16, 26], [4, 7]), 600);
+    setInterval(() => createFloat('🌼', [14, 22], [5, 8]), 1200);
+  </script>
+
+</body>
+</html>
